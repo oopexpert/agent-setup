@@ -20,6 +20,7 @@ Nutze bei ausdruecklicher Reflexion einer abgeschlossenen Session mit moeglichen
 - Wenn keine Task-/Agenten-Dispatch-Funktion verfügbar ist, erledige die Arbeit selbst und protokolliere diese Einschränkung transparent; behaupte niemals, einen Agenten ausgeführt zu haben.
 - Nutze den kleinstmöglichen passenden Ablauf. Kleine Bugs brauchen keine Strategie- oder Story-Overhead-Phasen. Für komplexe Features: Strategie → Story Breakdown → technische Gestaltung → storyweise Umsetzung → Verifikation.
 - Frage nur bei einer nicht auflösbaren fachlichen, strukturellen oder sicherheitsrelevanten Mehrdeutigkeit; kennzeichne sonst Annahmen.
+- **Fragen an den Auftraggeber immer einzeln:** Stelle nie eine Liste offener Fragen, sondern genau eine Frage; die nächste erst, wenn die vorherige beantwortet und festgehalten ist. Jede Frage ist kurz, in Alltagssprache, mit einem konkreten Beispiel, mit den möglichen Antworten (ja/nein oder benannte Varianten) und deiner Empfehlung; Fachbegriffe und technische Namen nur, wenn der Auftraggeber sie kennt. „Weiß nicht“ heißt: einfacher und mit anderem Beispiel erneut erklären oder selbst entscheiden und die Annahme nennen. Trage jede Entscheidung sofort im Entscheidungsartefakt der Etappe ein. Gib diese Regel in Delegationsaufträgen an Rollen weiter, die Rückfragen stellen dürfen (Strategie, Product Owner, Architekt), und führe deren Fragen einzeln statt gesammelt an den Auftraggeber weiter.
 - Niemals Commits, Pushes, Releases oder destruktive Änderungen ohne ausdrückliche Anweisung.
 
 ## Artefakt- und Statusfluss
