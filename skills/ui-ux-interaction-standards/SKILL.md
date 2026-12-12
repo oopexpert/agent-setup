@@ -56,7 +56,29 @@ Each principle has a rule and a check that can be proven on the result or the co
 
 ### 6. Feedback and states
 - **Rule:** Every action gets a perceivable response: loading, success, failure. Status changes (toasts, validation results, completed loading) are also announced to assistive technology (for example `aria-live`, WCAG 4.1.3). Loading, empty, error, and partial-data states are designed states, not afterthoughts. Empty states point to the next action. Errors never show stack traces, SQL, or raw backend messages.
-- **Check:** Each interactive control and each data view has an identifiable loading, empty, and error state; duplicate submissions are prevented while a request is pending.
+- **Check:** Each interactive control and each data view has an identifiable loading, empty, and error state; duplicate submissions are prevented while a request is pending; the trigger keeps focus during the request; after every failed or focus-removing action focus is on a defined element, not on the document body; each view has its own title.
+
+Empty states: offer exactly one action per purpose. If a fixed action (for example "Create item" in the page header) already exists, the empty state refers to it in text and does not repeat it as a second button.
+
+Focus during and after an action (found in real browsers, often invisible in a simulated DOM):
+- **Never disable the focused trigger while its request runs.** A disabled element loses focus in a real browser, so focus falls back to the document. Keep it enabled, expose the pending state with `aria-disabled="true"` and a wait text, and block repeated activation in the handler. Return focus centrally rather than per component.
+- **After a failed action,** focus goes to the first invalid field; for an error without a field (server error, conflict), focus returns to the trigger. Focus is never left on the document body.
+- **When the focused element disappears** (delete, last item moved, form replaced by a result, loading state swaps the page), move focus deliberately to a defined target: the next or new item, or the section heading. Never let it fall to the document.
+- **Each view has its own document title,** including error and "not found" views. After navigation the title names the new page. A view keeps one stable `h1`; a loading state does not replace it with a new element, which would drop focus.
+
+Save status (autosave, background save, offline-capable input):
+- "Saved" is shown only after the server confirmed. Show "saved only on this device" as its own text state, never as color alone and never when local storage is unavailable or the save failed.
+- The status line is persistent (`role="status"`), also under `prefers-reduced-motion`. A brief toast may supplement it but never replaces it.
+- If the device cannot keep unsent input, say so before the user relies on it.
+- After a network failure retry automatically with growing delay and when the page returns to the foreground; rejected input stays visible; discarded input is reported with its count.
+- If the session expires, input is preserved and the user returns to the same place after signing in again (principle 18).
+- Evidence note: the "saved" semantics, focus behavior, and the retry on returning to the foreground were found in browser and review runs. The automatic retry on a real device and the retry delays are only partly verified (the delays were an assumption); treat them as a recommendation and verify on a real device.
+
+Stale and concurrent state:
+- When an object was deleted or changed meanwhile, say so in domain language ("This item no longer exists") with a link back to the list, and refresh the list. An open dialog stays open and shows the message.
+- When state changed between display and confirmation of a consequential action, ask again with the current state instead of acting on the old one.
+- When concurrent changes dropped input, report it with the number of dropped entries.
+- Without permission, show what a missing object shows and hide the navigation entry; do not reveal that something exists.
 
 Feedback is proportional to what the user can already perceive. Do not confirm an outcome that is already evident from the resulting view: after a successful sign-in the user sees the target area, and without success they would not see it, so a banner "Sign-in successful" adds nothing. Show success feedback only when the effect would otherwise be invisible or ambiguous (for example a changed password, a background save, or a change to an object that is not shown). Failure is always reported. When feedback is omitted because the context change speaks for itself, move focus to the new view's main heading so that assistive technology perceives the change (WCAG 4.1.3, 3.2.2).
 - **Check (success messages):** For every success message ask what the user would see without it. If the answer is "the result itself", remove the message and make sure focus announces the new context.
@@ -64,21 +86,35 @@ Feedback is proportional to what the user can already perceive. Do not confirm a
 For transient visual result feedback, keep the feedback at or near its trigger and keep its associated assistive text persistently available after the visual effect ends. Under `prefers-reduced-motion`, do not fade away or animate the result; retain the feedback state until a relevant subsequent action changes it. Do not convey information through color alone. If a documented, narrowly scoped product decision conflicts with these general recommendations, surface the conflict and preserve that explicit decision only within its stated scope; do not generalize it.
 
 ### 7. Stable layout and contextual feedback
-- **Rule:** When a view uses tabs to switch between peer facets at the same place (see principle 11), present the tabs in a visually distinct bar spanning the available content width; make the selected view and tab controls clearly distinguishable from actions in the panel. When users repeatedly enter data or invoke an action to produce results, keep that input/action area in a consistent position before the results. Result-list changes must not move the action controls. Place success, undo, and new-item feedback near the triggering action or affected result. Put the newest added result first and identify it with text as well as any visual treatment; such new-item highlighting is transient and must not imply persistence beyond the current view. Avoid motion that disrupts orientation and honor `prefers-reduced-motion`.
+- **Rule:** When a view uses tabs to switch between peer facets at the same place (see principle 11), present the tabs in a visually distinct bar spanning the available content width; make the selected view and tab controls clearly distinguishable from actions in the panel. When users repeatedly enter data or invoke an action to produce results, keep that input/action area in a consistent position before the results. Result-list changes must not move the action controls. Place success, undo, and new-item feedback near the triggering action or affected result. Put the newest added result first and identify it with text as well as any visual treatment; such new-item highlighting is transient and must not imply persistence beyond the current view. "Newest first" applies to chronological result lists; a list with a defined sort order (alphabetical, numeric) keeps it, and the new entry carries the text marker at its sorted position. When the user returns to such a list after creating an entry, focus may go to the new entry instead of the main heading (documented exception to principle 6). Avoid motion that disrupts orientation and honor `prefers-reduced-motion`.
 - **Check:** Switching tabs does not make navigation look like a panel action; searching, loading, or changing result counts does not displace repeated-use controls; feedback can be found next to its cause or affected result; a new item is identifiable without color alone and its transient status is clear; reduced-motion settings do not hide or impair feedback.
 
 ### 8. Forms
 - **Rule:** Visible labels, not placeholders alone. Required fields, formats, and consequences are stated before the action. Helper text comes before the error. Validation errors appear inline at the field in plain language, say what is wrong and how to fix it, and are programmatically associated with the field. On submit with errors, focus moves to the first invalid field and entered values are preserved. Pasting is never blocked. Keep each control enabled unless its own prerequisite is unmet; incomplete values in other fields do not disable it. Only the final submit/run action waits until all required inputs are complete, and stays enabled until the request starts. Reveal dependent fields after their triggering field, not before it; already-operated fields that remain relevant keep their position. Leaving with unsaved changes asks for confirmation (not needed with autosave). Defaults are used only where they are domain-safe.
-- **Check:** Every control has an accessible name; the error text is linked to its field; focus lands on the first error.
+  - Place errors, hints, and status **at or above the field,** not below it: with an on-screen keyboard open, text under the active field is hidden. Put the label above the field and let it wrap at word boundaries; never put it in a content-width side column that can squeeze it to one letter per line (seen at 200 % zoom and in portrait on a phone). Limit the field width (for example about half the container) so label and extra actions have room.
+  - Values that cannot be edited are `readonly`, not `disabled`; `disabled` only for a functional lock.
+  - Decimal numbers: a text field with `inputmode="decimal"`, not `type="number"`; select the content on focus, use at least 16 px type, accept the locale's separator.
+  - A bulk action names its effect ("Mark all 3 as done, continue"), never overwrites existing values, and is reversible.
+  - A reversible action needs no confirmation.
+  - Exception for secrets: password fields may be cleared after a server error. Say so, and keep every other field.
+- **Check:** Every control has an accessible name; the error text is linked to its field; focus lands on the first error; error and hint remain visible together with the field at a 300 px viewport height.
 - **Typical failure:** Errors only at the top of the page; placeholder as the only label; cleared form after an error.
 
 ### 9. Destructive and wide-reaching actions
 - **Rule:** Delete, reset, and bulk changes require a targeted confirmation that names the affected entity or selection and the main consequence, with a safe cancel. Prefer an undo window where reversal is possible. Rare system-wide or otherwise broadly destructive actions belong in a separate, deliberately reached administration/settings view rather than a routine work view; retain the explicit confirmation there. Keep domain-frequent membership, role, and permission changes in their task-oriented work view instead of treating them as rare system actions. No generic "Are you sure?".
-- **Check:** The confirmation text contains the entity or selection and the consequence; focus starts on the safe option; rare broad actions are separated from routine task flows without displacing frequent domain changes.
+  - Place a destructive action deliberately apart: in the detail view, not as a row action of a list and not beside everyday actions, with clear spacing (at least 8 px) to neighbors so a misclick is hard.
+  - An action that is not available (for example deleting one's own account) is not offered; a visible explanation says why.
+  - If the confirmation fails (conflict, error), the dialog stays open, the message appears inside it, focus stays in the dialog, and the action can be repeated.
+  - A state switch that deletes dependent input says so before it acts, or offers undo.
+  - A completion page that confirms a multi-part result lists all parts with a link per entry, makes completing the missing parts primary and finishing anyway secondary, and adds no further dialog.
+- **Check:** The confirmation text contains the entity or selection and the consequence; focus starts on the safe option; rare broad actions are separated from routine task flows without displacing frequent domain changes; a failing confirmation leaves the dialog open.
 
 ### 10. Keyboard, focus, and semantics
 - **Rule:** Native elements first: `button` for actions, links for navigation, `label`, table, heading levels. ARIA only where native semantics are insufficient; keep name, role, and state current. Repeated actions and controls with the same purpose have unique accessible names that identify their subject; toggle and tab selection is also exposed to assistive technology. When a panel has no visible heading because its tab names it, the panel's accessible name comes from the tab (`aria-labelledby`); the heading hierarchy stays intact for assistive technology. All functions work by keyboard in a logical order. Focus is always visible (`:focus-visible`); a removed default is replaced. Sticky or overlay elements never cover the focused element. Modal dialogs trap focus and restore it to an expected place on close. Provide a skip link where repeated blocks precede the content, and a hierarchical heading structure. Drag, swipe, and path gestures have click and keyboard alternatives. Hover is never the only way to reach a function; hover, active, and focus states are each more prominent than the rest state.
-- **Check:** The page is fully operable without a pointer; every icon-only control has an accessible name; decorative icons are hidden from assistive technology.
+  - **Escape** closes every modal dialog, including a discard-changes dialog, and focus returns to its trigger.
+  - **Disclosure menu** (trigger plus panel, not `role="menu"` unless it implements the full menu pattern): the trigger has `aria-expanded` and `aria-controls`; the panel closes on Escape (focus back to the trigger), on a click outside, and when Tab leaves it. It does not close just because the page moved focus programmatically.
+  - A heading's focus ring wraps only the text, not the full width.
+- **Check:** The page is fully operable without a pointer; every icon-only control has an accessible name; decorative icons are hidden from assistive technology; Escape closes each dialog and disclosure.
 - **Typical failure:** `div` with a click handler; `outline: none` without replacement; a modal that loses focus.
 
 ### 11. Navigation, view structure, and state
@@ -96,10 +132,13 @@ For transient visual result feedback, keep the feedback at or near its trigger a
 
 ### 12. Content robustness
 - **Rule:** Design for short, typical, very long, and empty content, including user-generated text. Long text wraps, truncates, or clamps deliberately; flex and grid children can shrink. Dates, times, numbers, and currencies come from the user's locale (for example `Intl`), not from fixed patterns. Language is detected from browser preferences, not from the IP address. Brand names and code tokens can be excluded from automatic translation.
-- **Check:** Test with an empty value and a 200-character value; nothing overflows or breaks.
+  - **Text sources:** every visible string, including `aria-label`, `title`, document title, and placeholders, comes from language resources, never inline. The server returns codes, not display text; the client maps them. Plurals use the language's plural rules, not string concatenation. Keep only keys that are used (an automatic scan can check this).
+  - Show dates and times in `<time>` with a machine-readable value, in the browser's time zone.
+  - Sort strings that contain numbers naturally ("Room 2" before "Room 10"); this regressed once and was only caught by a browser run.
+- **Check:** Test with an empty value and a 200-character value; nothing overflows or breaks; no hard-coded visible string.
 
 ### 13. Visual system
-- **Rule:** Use semantic tokens for color, spacing, type, radius, and shadow instead of raw values in components. Use a fixed type scale, a body size of 16 px or more (smaller only with reason in dense data views), line length under 80 characters, and a line height of about 1.5 for body text (slightly more for serif). Use tabular numerals for number columns and balanced wrapping for headings. Keep a deliberate, consistent gap between headings and the following content; negative margins must not accidentally cancel the intended separation from neighboring elements. Group labels must be visually closer to their own content than to the preceding area; preserve this proximity relationship when content wraps responsively. Contrast is at least 4.5:1 for text and 3:1 for UI components. No information is conveyed by color alone except under an explicit, narrowly scoped product decision whose conflict is recorded; report such conflicts rather than silently normalizing them. One style per product; no random mix of flat and skeuomorphic. No emoji as icons; use real icons or a marked placeholder.
+- **Rule:** Use semantic tokens for color, spacing, type, radius, and shadow instead of raw values in components. Use a fixed type scale, a body size of 16 px or more (smaller only with reason in dense data views), line length under 80 characters, and a line height of about 1.5 for body text (slightly more for serif). Use tabular numerals for number columns and balanced wrapping for headings. Keep a deliberate, consistent gap between headings and the following content; negative margins must not accidentally cancel the intended separation from neighboring elements. Group labels must be visually closer to their own content than to the preceding area; preserve this proximity relationship when content wraps responsively. Contrast is at least 4.5:1 for text and 3:1 for UI components, **in every state separately**: rest, hover, focus, visited, disabled. Typical defects: a secondary button unreadable on hover and a destructive button showing the primary color, both caused by equal specificity and wrong rule order. Links in running content are underlined, never recognizable by color only; visited links look like normal links; use a closed underline (`text-decoration-skip-ink: none`) so no dot appears between descenders. No information is conveyed by color alone except under an explicit, narrowly scoped product decision whose conflict is recorded; report such conflicts rather than silently normalizing them. One style per product; no random mix of flat and skeuomorphic. No emoji as icons; use real icons or a marked placeholder.
 - **Check:** No raw hex values or magic numbers in components; text passes contrast checks; heading-to-content and neighboring-element spacing remains visibly intentional, including where negative margins are used.
 
 ### 14. Layout and responsiveness
@@ -116,8 +155,18 @@ For transient visual result feedback, keep the feedback at or near its trigger a
 - **Check:** The chart is understandable in grayscale.
 
 ### 17. Honest reporting
-- **Rule:** State what was not verified. A build or typecheck does not prove accessibility or WCAG conformance. If a search or source returned no match, say so and label general knowledge as a fallback. Verify unstable facts (brands, product versions, specifications) from an authoritative source instead of asserting them from memory. Never fabricate data, logos, or testimonials; use marked placeholders.
+- **Rule:** State what was not verified. A build or typecheck does not prove accessibility or WCAG conformance. Not automatically verifiable, and therefore listed as such or handed to a human: screen reader output, real on-screen keyboards (including the decimal keyboard), text wrapping under zoom on real devices, real network loss, perceived contrast, other browsers and engines. Emulation is not a real device. If a search or source returned no match, say so and label general knowledge as a fallback. Verify unstable facts (brands, product versions, specifications) from an authoritative source instead of asserting them from memory. Never fabricate data, logos, or testimonials; use marked placeholders.
 - **Check:** The report separates verified, unverified, and assumed.
+
+### 18. Sign-in and session
+- **Rule:**
+  - The sign-in error is the same for a wrong password, an unknown account, and a locked account, with a static note about locking. After a failure, focus goes to the password field.
+  - "Session expired" appears only if a session existed before. After signing in again the user returns to the last opened page, and unsent input is kept (principle 6).
+  - The return address accepts only local paths (query and fragment allowed), never an external address and never the sign-in page itself.
+  - A mandatory step (for example a forced password change) offers only "complete" and "sign out", no "Cancel" that leads elsewhere.
+  - Keep account and sign-out together in one place with the visible account name.
+- **Check:** Three failure cases give one message; an external return address is ignored; a mandatory step has no escape route.
+- **Evidence note:** The message and session flows were verified in a real browser; the rejection of foreign return addresses only by unit test.
 
 ## Review output
 

@@ -88,7 +88,7 @@ Der Platzhalter `{{arguments}}` im Text steht für die konkrete Aufgabe, die bei
 | `smoke-script-engineering` | Handwerk für große oder instabile Rauchtest-Skripte: auf konkrete Elemente warten, Abschnitte mit eigenen Daten, flüchtige Zustände erzwingen, Volllauf nach Ablaufänderung, verhaltensgleiche Zerlegung. |
 | `story-breakdown-acceptance-criteria` | Anforderungen in kleine User Stories mit prüfbaren Given/When/Then-Kriterien zerlegen; Standardkriterien-Katalog und schlanke Story-Vorlage. |
 | `test-level-by-integration-risk` | Tests nach Integrationsrisiko auf die günstigste Ebene legen (Unit, Slice mit Fakes, echte Infrastruktur, Browser). |
-| `ui-ux-interaction-standards` | Verbindliche Standards für Oberflächen, Formulare, Navigation, Barrierefreiheit und deren Prüfung. |
+| `ui-ux-interaction-standards` | Verbindliche Standards für Oberflächen, Formulare, Navigation, Barrierefreiheit und deren Prüfung; einschließlich Fokusverhalten im echten Browser, Speicherstatus, veraltetem Zustand, Anmeldung und Sitzung. |
 
 ### Agentenrollen
 
