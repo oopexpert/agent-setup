@@ -29,6 +29,17 @@ Stories should be Independent where practical, Negotiable, Valuable, Estimable, 
 - For applicable result-driven interfaces, criteria say how the tab/view control is visually distinct from actions, where repeated input/action controls remain as results change, and where success/undo/new-item feedback appears. New-item status is not conveyed by color alone and is not described as persisted unless the product requires persistence. Transient visual result feedback is adjacent to its trigger, while associated assistive text remains available; reduced motion retains the result state. Dependent-field reveal follows the trigger without moving already-operated relevant fields, unrelated unmet fields do not disable controls, and only submission waits for complete required input. Group labels are clearly closer to their own content than the preceding area at all responsive widths.
 - Responsive criteria preserve all content, functions, navigation, and guidance across viewport sizes; only layout, wrapping, or scrolling changes. Mixed-type relations use a combined human-readable search when the targets serve the same task; rare broad destructive actions are separated from routine work while frequent domain changes stay in-context. Spacing between headings, following content, and neighbors remains intentional.
 
+## Standard Criteria and Slim Stories
+Where the same criteria recur in many stories (protection against anonymous access, double submission, focus handling, error banners, unique names), keep them once and let stories point to them. Template: `references/slim-story-template.md`.
+- **Catalog:** one list of recurring criteria with fixed identifiers (for example `S-AUTH`). Each entry has Given/When/Then, the responsible test type, and one example test per identifier. Mark a missing proof honestly as "evidence missing"; the first story applying the identifier closes it. Create an identifier only once at least two stories need it.
+- **Stories** name only the identifiers that apply to them, and state deviations as own criteria. Standard criteria apply only where the story names them.
+- **One verification table** (criterion, test, result) per story instead of listing criteria and verification twice. Each identifier gets its own row with the concrete test, not only a reference to the catalog.
+- **History** records status changes only, with fixed start and commit times.
+- **First story of each pattern in full, follow-up stories slim:** only fields, rules, and deviations.
+- **Size and parallelism in the story header:** small (backend and frontend in one assignment) or large (separate assignments); name stories it can run in parallel with and the conflict points (shared registries, translation files, routes).
+- **Measurement block** at commit: time to commit, lines of the story file, own criteria and catalog criteria, handovers, defects found in the browser. Evaluate after several comparable stories against a baseline.
+- UI stories also require a browser smoke test against fresh state (`browser-smoke-testing`).
+
 ## Output Template
 For each story: title; user story; value; priority; INVEST rationale; acceptance criteria; scope IN/OUT; dependencies; assumptions/questions; technical/UX/security notes.
 

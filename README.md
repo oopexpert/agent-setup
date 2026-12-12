@@ -75,25 +75,27 @@ Der Platzhalter `{{arguments}}` im Text steht für die konkrete Aufgabe, die bei
 | Skill | Zweck |
 |---|---|
 | `agent-workflow-orchestration` | Mehrphasige Agentenarbeit steuern: Ablauf wählen, Artefakte führen, Phasengates, Übergaben, Gesamtprüfung. |
+| `browser-smoke-testing` | Rauchtest einer Web-Oberfläche in einem echten Browser: echte Zeigerereignisse, frischer Zustand, wiederholbares Skript, Gegenprobe, Grenzen der Automatisierung. |
 | `clean-code-architectural-refactoring` | Code mit klarer Verantwortung, klarem Kontrollfluss und passenden Tests schreiben oder verhaltenserhaltend umbauen. |
 | `domain-feature-strategy` | Strategie eines Features festlegen: Domänengrenzen, Nutzen, Scope, Risiken, nichtfunktionale Ziele. |
+| `process-retrospective` | Den Prozess einer abgeschlossenen Etappe auswerten: Befund mit Zahlen, Ergebnisse getrennt nach projektspezifisch und projektübergreifend, Abnahme und Wirkungsmessung. |
 | `session-reflection-agents-md` | Eine abgeschlossene Sitzung auswerten und belegte, wiederverwendbare Erkenntnisse in `AGENTS.md` überführen. |
-| `story-breakdown-acceptance-criteria` | Anforderungen in kleine User Stories mit prüfbaren Given/When/Then-Kriterien zerlegen. |
+| `story-breakdown-acceptance-criteria` | Anforderungen in kleine User Stories mit prüfbaren Given/When/Then-Kriterien zerlegen; Standardkriterien-Katalog und schlanke Story-Vorlage. |
 | `ui-ux-interaction-standards` | Verbindliche Standards für Oberflächen, Formulare, Navigation, Barrierefreiheit und deren Prüfung. |
 
 ### Agentenrollen
 
 | Rolle | Art | Zugriff | Zweck | Nutzt Skills |
 |---|---|---|---|---|
-| `agile-manager` | `coordinator` | ändern, ausführen, delegieren | Steuert einen Auftrag von der Strategie bis zur Prüfung und hält den Status fest. Implementiert nicht selbst. | `agent-workflow-orchestration`, `session-reflection-agents-md` |
+| `agile-manager` | `coordinator` | ändern, ausführen, delegieren | Steuert einen Auftrag von der Strategie bis zur Prüfung und hält den Status fest. Implementiert nicht selbst. | `agent-workflow-orchestration`, `process-retrospective`, `session-reflection-agents-md` |
 | `strategist` | `specialist` | ändern, ausführen | Legt Richtung, Nutzen, Scope und Leitplanken fest. Keine Stories, keine Technik. | `domain-feature-strategy` |
 | `product-owner` | `specialist` | ändern, ausführen | Zerlegt Anforderungen in Stories mit prüfbaren Kriterien. | `story-breakdown-acceptance-criteria`, `ui-ux-interaction-standards` |
 | `architect` | `specialist` | ändern, ausführen | Übersetzt Stories in technische Grenzen, Schnittstellen, Risiken und Arbeitspakete. | |
 | `ui-ux-designer` | `specialist` | ändern, ausführen | Entwirft Nutzungsfluss, Informationsstruktur und Barrierefreiheit. | `ui-ux-interaction-standards` |
 | `backend-developer` | `specialist` | ändern, ausführen | Setzt Backend-Pakete samt Tests um. | `clean-code-architectural-refactoring` |
-| `frontend-developer` | `specialist` | ändern, ausführen | Setzt Oberflächen und deren Tests um. | `clean-code-architectural-refactoring`, `ui-ux-interaction-standards` |
+| `frontend-developer` | `specialist` | ändern, ausführen | Setzt Oberflächen und deren Tests um. | `clean-code-architectural-refactoring`, `ui-ux-interaction-standards`, `browser-smoke-testing` |
 | `clean-code-guardian` | `specialist` | ausführen, **nicht ändern** | Prüft Änderungen als unabhängiger Reviewer und liefert Befunde. | `clean-code-architectural-refactoring` |
-| `e2e-tester` | `specialist` | ändern, ausführen | Leitet Ende-zu-Ende-Prüfungen aus den Kriterien ab und führt sie aus. | |
+| `e2e-tester` | `specialist` | ändern, ausführen | Leitet Ende-zu-Ende-Prüfungen aus den Kriterien ab und führt sie aus. | `browser-smoke-testing` |
 | `cicd-specialist` | `specialist` | ändern, ausführen | Analysiert und ändert Build-, CI/CD- und Automatisierungsinfrastruktur. | |
 
 ### Prompts
