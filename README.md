@@ -2,7 +2,7 @@
 
 Eine neutrale Ablage für die Bausteine eines KI-Agenten-Setups: **Skills**, **Agentenrollen** und **Prompts**.
 
-Das Repository enthält Inhalt und Struktur, sonst nichts. Es erzeugt, installiert oder konfiguriert nichts, enthält kein Skript und keinen Bezug zu einem bestimmten Werkzeug. Wie ein Werkzeug diese Dateien findet oder liest, ist Sache des Werkzeugs und seiner eigenen Dokumentation.
+Das Repository enthält Inhalt und Struktur, sonst nichts. Es erzeugt, installiert oder konfiguriert nichts und hat keinen Bezug zu einem bestimmten Werkzeug. Einzige Ausnahme: Skills dürfen unter `references/` Beispielskripte als Vorlage mitbringen. Sie werden vom Setup nie ausgeführt, sind in sich geschlossen und müssen vor Gebrauch an das Projekt angepasst werden. Wie ein Werkzeug diese Dateien findet oder liest, ist Sache des Werkzeugs und seiner eigenen Dokumentation.
 
 ## Verzeichnisstruktur
 
@@ -77,25 +77,32 @@ Der Platzhalter `{{arguments}}` im Text steht für die konkrete Aufgabe, die bei
 | `agent-workflow-orchestration` | Mehrphasige Agentenarbeit steuern: Ablauf wählen, Artefakte führen, Phasengates, Übergaben, Gesamtprüfung. |
 | `browser-smoke-testing` | Rauchtest einer Web-Oberfläche in einem echten Browser: echte Zeigerereignisse, frischer Zustand, wiederholbares Skript, Gegenprobe, Grenzen der Automatisierung. |
 | `clean-code-architectural-refactoring` | Code mit klarer Verantwortung, klarem Kontrollfluss und passenden Tests schreiben oder verhaltenserhaltend umbauen. |
+| `counter-test-discipline` | Gegenprobe: Ein Test oder Schutz gilt erst, wenn er mit absichtlichem Fehler an der erwarteten Stelle rot wurde; Wiederherstellung belegen. |
+| `db-snapshot-test-data` | Testdaten einmal deterministisch über die Schnittstelle erzeugen, als Datenbankabzug mit Metadaten sichern, in Sekunden einspielen und nur die letzte Meile testen. Beispielskript unter `references/`. |
+| `dev-without-docker` | Entwicklungsschleife ohne Container für Anwendungsteile: nur die Datenbank im Container, Anwendung lokal, abgekoppelter Start, Volllauf mit Containern einmal je Welle. Beispielskript unter `references/`. |
 | `domain-feature-strategy` | Strategie eines Features festlegen: Domänengrenzen, Nutzen, Scope, Risiken, nichtfunktionale Ziele. |
+| `evidence-based-reporting` | Berichte über Läufe nur mit Ausgabedatei und exakter Ergebniszeile akzeptieren; Berichte gegen Belege prüfen. Beispielskript unter `references/`. |
+| `orchestrator-guardrails` | Regeln für Koordinierende: Zeit messen, Abbruchregel, Diagnose vor Fix, Volllauf je Welle, Aufgabenzuschnitt, verhältnismäßige Gates. |
 | `process-retrospective` | Den Prozess einer abgeschlossenen Etappe auswerten: Befund mit Zahlen, Ergebnisse getrennt nach projektspezifisch und projektübergreifend, Abnahme und Wirkungsmessung. |
 | `session-reflection-agents-md` | Eine abgeschlossene Sitzung auswerten und belegte, wiederverwendbare Erkenntnisse in `AGENTS.md` überführen. |
+| `smoke-script-engineering` | Handwerk für große oder instabile Rauchtest-Skripte: auf konkrete Elemente warten, Abschnitte mit eigenen Daten, flüchtige Zustände erzwingen, Volllauf nach Ablaufänderung, verhaltensgleiche Zerlegung. |
 | `story-breakdown-acceptance-criteria` | Anforderungen in kleine User Stories mit prüfbaren Given/When/Then-Kriterien zerlegen; Standardkriterien-Katalog und schlanke Story-Vorlage. |
+| `test-level-by-integration-risk` | Tests nach Integrationsrisiko auf die günstigste Ebene legen (Unit, Slice mit Fakes, echte Infrastruktur, Browser). |
 | `ui-ux-interaction-standards` | Verbindliche Standards für Oberflächen, Formulare, Navigation, Barrierefreiheit und deren Prüfung. |
 
 ### Agentenrollen
 
 | Rolle | Art | Zugriff | Zweck | Nutzt Skills |
 |---|---|---|---|---|
-| `agile-manager` | `coordinator` | ändern, ausführen, delegieren | Steuert einen Auftrag von der Strategie bis zur Prüfung und hält den Status fest. Implementiert nicht selbst. | `agent-workflow-orchestration`, `process-retrospective`, `session-reflection-agents-md` |
+| `agile-manager` | `coordinator` | ändern, ausführen, delegieren | Steuert einen Auftrag von der Strategie bis zur Prüfung und hält den Status fest. Implementiert nicht selbst. | `agent-workflow-orchestration`, `orchestrator-guardrails`, `evidence-based-reporting`, `process-retrospective`, `session-reflection-agents-md` |
 | `strategist` | `specialist` | ändern, ausführen | Legt Richtung, Nutzen, Scope und Leitplanken fest. Keine Stories, keine Technik. | `domain-feature-strategy` |
 | `product-owner` | `specialist` | ändern, ausführen | Zerlegt Anforderungen in Stories mit prüfbaren Kriterien. | `story-breakdown-acceptance-criteria`, `ui-ux-interaction-standards` |
 | `architect` | `specialist` | ändern, ausführen | Übersetzt Stories in technische Grenzen, Schnittstellen, Risiken und Arbeitspakete. | |
 | `ui-ux-designer` | `specialist` | ändern, ausführen | Entwirft Nutzungsfluss, Informationsstruktur und Barrierefreiheit. | `ui-ux-interaction-standards` |
-| `backend-developer` | `specialist` | ändern, ausführen | Setzt Backend-Pakete samt Tests um. | `clean-code-architectural-refactoring` |
-| `frontend-developer` | `specialist` | ändern, ausführen | Setzt Oberflächen und deren Tests um. | `clean-code-architectural-refactoring`, `ui-ux-interaction-standards`, `browser-smoke-testing` |
+| `backend-developer` | `specialist` | ändern, ausführen | Setzt Backend-Pakete samt Tests um. | `clean-code-architectural-refactoring`, `test-level-by-integration-risk`, `counter-test-discipline`, `dev-without-docker`, `db-snapshot-test-data` |
+| `frontend-developer` | `specialist` | ändern, ausführen | Setzt Oberflächen und deren Tests um. | `clean-code-architectural-refactoring`, `ui-ux-interaction-standards`, `browser-smoke-testing`, `smoke-script-engineering`, `dev-without-docker`, `db-snapshot-test-data` |
 | `clean-code-guardian` | `specialist` | ausführen, **nicht ändern** | Prüft Änderungen als unabhängiger Reviewer und liefert Befunde. | `clean-code-architectural-refactoring` |
-| `e2e-tester` | `specialist` | ändern, ausführen | Leitet Ende-zu-Ende-Prüfungen aus den Kriterien ab und führt sie aus. | `browser-smoke-testing` |
+| `e2e-tester` | `specialist` | ändern, ausführen | Leitet Ende-zu-Ende-Prüfungen aus den Kriterien ab und führt sie aus. | `browser-smoke-testing`, `smoke-script-engineering`, `counter-test-discipline`, `db-snapshot-test-data` |
 | `cicd-specialist` | `specialist` | ändern, ausführen | Analysiert und ändert Build-, CI/CD- und Automatisierungsinfrastruktur. | |
 
 ### Prompts
@@ -123,8 +130,8 @@ Die Rollen verweisen aufeinander mit `@rolle`.
 - Name im Frontmatter und Datei- beziehungsweise Verzeichnisname sind gleich.
 - Ein neuer Baustein kommt in das Verzeichnis seiner Art und erhält einen Eintrag im Katalog dieser README.
 - Verweise `@rolle` und `` `skill-name` `` müssen auf vorhandene Dateien zeigen.
-- Keine Bezüge auf ein bestimmtes Werkzeug, keine Pfade eines Projekts und keine Zugangsdaten in den Bausteinen.
-- Ein Skill steht für genau eine Aufgabenart. Längere Referenzen gehören in dessen Unterverzeichnis `references/`.
+- Keine Bezüge auf ein bestimmtes Werkzeug, keine Pfade, Projekt-, Bibliotheks- oder Fehlercodenamen eines Projekts und keine Zugangsdaten in den Bausteinen. Aus einem Projekt wandert nur ins Setup, was ohne Projektwissen verständlich und anwendbar ist und dort erprobt wurde (siehe `process-retrospective`).
+- Ein Skill steht für genau eine Aufgabenart. Längere Referenzen und Beispielskripte gehören in dessen Unterverzeichnis `references/`; Beispielskripte sind neutral, ohne Zugangsdaten und als Vorlage gekennzeichnet.
 
 ## Lizenz
 

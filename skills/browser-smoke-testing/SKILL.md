@@ -35,13 +35,13 @@ Component tests run in a simulated DOM. Only a real browser shows:
 - Where a story needs it: forced network or server failure, expired session, a second browser context for deleted objects.
 
 ## Counter-test (mandatory once per script and after larger changes)
-On a **copy** of the project, build a deliberate defect the script is supposed to catch (for example disabling input fields while the request runs, so focus is lost). The script must go red on exactly the affected step. If it stays green, it may be tautological; fix the script, not the expectation. Never commit the defect.
+On a **copy** of the project, build a deliberate defect the script is supposed to catch (for example disabling input fields while the request runs, so focus is lost). The script must go red on exactly the affected step. If it stays green, it may be tautological; fix the script, not the expectation. Never commit the defect. Details: `counter-test-discipline`.
 
 ## Cross-check surprising findings
 Verify a surprising finding with a second, independent tool before reporting it. Example: state that silently persists between requests inside a scripting session (such as headers kept by a shell's web client) can fake "protection missing"; a plain command-line HTTP client shows the true behavior.
 
 ## Per story
-Extend the existing script by one named section for the new behavior instead of writing a new script. Run the full script against a fresh stack, report the result per step, and list each defect found in the browser in the story.
+Extend the existing script by one named section for the new behavior instead of writing a new script. During development run only that section against a restored data snapshot (`db-snapshot-test-data`, `dev-without-docker`); before the wave ends run the full script against a fresh stack, report the result per step, and list each defect found in the browser in the story. Script craft rules (waiting, sections, sporadic failures, decomposition): `smoke-script-engineering`.
 
 ## Limits (state honestly)
 Not automatically verifiable: screen reader output, zoom and text scaling, real devices and touch input, other browsers and engines, perceived contrast on a screen. Report these as not verified or hand them to a human once per stage; do not claim them as passed.

@@ -40,10 +40,16 @@ When a work package depends on an external library, run a spike before the desig
 - Record per story the time to completion and the number of handoffs, so later changes to the process can be compared against a baseline.
 
 ## Verifying Reviewer Claims
-Check a reviewer's statements about your own code against the code before planning or implementing on them; sample at least the claims that would drive work. Experience: a considerable share can be wrong (for example a claimed gap that a central mechanism already closes). Plan only on confirmed claims and note the refuted ones.
+Check a reviewer's statements about your own code against the code before planning or implementing on them; sample at least the claims that would drive work. Experience: a considerable share can be wrong (for example a claimed gap that a central mechanism already closes). Plan only on confirmed claims and note the refuted ones. More on checking reports against evidence: `evidence-based-reporting`.
 
 ## Handover Report
 Open the report with what was not built, not executed, or not checked. Then list the checks that actually ran, each with its result. Claim nothing that did not run.
+
+## Related Skills for Delegated Implementation
+- `orchestrator-guardrails`: time measurement, abort rule, diagnosis before fixes, one full run per wave, proportionate gates.
+- `evidence-based-reporting`: a run counts only with an output file and a result line.
+- `test-level-by-integration-risk`, `counter-test-discipline`: what to ask developers for regarding tests.
+- `dev-without-docker`, `db-snapshot-test-data`: a fast development loop and fast test data.
 
 ## UI Role Responsibilities
 - Product Owner: UI-relevant Given/When/Then criteria contain the applicable observable UX outcomes from `ui-ux-interaction-standards`; criteria stay implementation-neutral and make layout stability and feedback placement testable where dynamic results or repeated actions make them relevant. Specify transient visual results at their trigger and persistent assistive text, reduced-motion retention, dependent-field reveal after its trigger without shifting already-operated fields, per-control prerequisites (only submission waits for overall completeness), and group-label proximity to its own content across responsive wraps. Criteria preserve all functions and information across viewports; distinguish rare broad destructive actions in a separate administration/settings view from frequent domain changes in their work view; specify combined search for mixed-type relation targets when appropriate; and require intentional heading and neighboring spacing. For stories that group or switch views, criteria state observably whether the choice is a value choice within one shared task, a facet change (tabs), or a change of place (navigation), never use a select or combobox as a view switch, and use domain-term labels for navigation, tab, and group levels. Criteria also state observably that no term is repeated across directly nested levels (navigation entry, tab, heading, list title), that a tab panel is named by its tab, that counts and status carry their noun ("Users (2)"), and that success messages exist only for results the following view does not already show.
