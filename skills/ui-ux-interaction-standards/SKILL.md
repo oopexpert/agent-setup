@@ -87,6 +87,7 @@ For transient visual result feedback, keep the feedback at or near its trigger a
 
 ### 7. Stable layout and contextual feedback
 - **Rule:** When a view uses tabs to switch between peer facets at the same place (see principle 11), present the tabs in a visually distinct bar spanning the available content width; make the selected view and tab controls clearly distinguishable from actions in the panel. When users repeatedly enter data or invoke an action to produce results, keep that input/action area in a consistent position before the results. Result-list changes must not move the action controls. Place success, undo, and new-item feedback near the triggering action or affected result. Put the newest added result first and identify it with text as well as any visual treatment; such new-item highlighting is transient and must not imply persistence beyond the current view. "Newest first" applies to chronological result lists; a list with a defined sort order (alphabetical, numeric) keeps it, and the new entry carries the text marker at its sorted position. When the user returns to such a list after creating an entry, focus may go to the new entry instead of the main heading (documented exception to principle 6). Avoid motion that disrupts orientation and honor `prefers-reduced-motion`.
+  - Controls sit next to what they act on: a search or filter directly above the list it filters, an action on the whole object in the header row of that object (aligned to the end), a hint about a value next to that value. Do not repeat as text what a progress indicator already shows; one "x of y" under the bar is enough.
 - **Check:** Switching tabs does not make navigation look like a panel action; searching, loading, or changing result counts does not displace repeated-use controls; feedback can be found next to its cause or affected result; a new item is identifiable without color alone and its transient status is clear; reduced-motion settings do not hide or impair feedback.
 
 ### 8. Forms
@@ -96,6 +97,9 @@ For transient visual result feedback, keep the feedback at or near its trigger a
   - Decimal numbers: a text field with `inputmode="decimal"`, not `type="number"`; select the content on focus, use at least 16 px type, accept the locale's separator.
   - A bulk action names its effect ("Mark all 3 as done, continue"), never overwrites existing values, and is reversible.
   - A reversible action needs no confirmation.
+  - When a mode or switch excludes a set of inputs (for example "do not rate this item"), hide the whole set together with every bulk or convenience action that would fill it, and offer the way forward that remains; do not leave disabled controls or an action that writes what the mode forbids. Hiding is not the same as removing: the values stay stored and the mode is reversible.
+  - A link that leaves a data-entry view ("next", "previous", "overview") runs the same validation and saving as the explicit buttons, stays a real link (address, new tab) and keeps the user on the view with the field error when input is incomplete. A link that only navigates loses half-entered data silently.
+  - Information about a field (error, hint) is never placed between the label and its field: the label stays next to what it names.
   - Exception for secrets: password fields may be cleared after a server error. Say so, and keep every other field.
 - **Check:** Every control has an accessible name; the error text is linked to its field; focus lands on the first error; error and hint remain visible together with the field at a 300 px viewport height.
 - **Typical failure:** Errors only at the top of the page; placeholder as the only label; cleared form after an error.
@@ -114,6 +118,8 @@ For transient visual result feedback, keep the feedback at or near its trigger a
   - **Escape** closes every modal dialog, including a discard-changes dialog, and focus returns to its trigger.
   - **Disclosure menu** (trigger plus panel, not `role="menu"` unless it implements the full menu pattern): the trigger has `aria-expanded` and `aria-controls`; the panel closes on Escape (focus back to the trigger), on a click outside, and when Tab leaves it. It does not close just because the page moved focus programmatically.
   - A heading's focus ring wraps only the text, not the full width.
+  - Never re-center or scroll the page when a field gains focus; scroll only when the focused element would otherwise be hidden (WCAG 2.4.11). Programmatic centering makes the view jump on every click and Tab.
+  - A status or warning symbol with a hover text (for example a triangle meaning "2 ratings not rated, with reason") is focusable, shows the same text on focus, and exposes it as text to assistive technology; the symbol plus color is never the only carrier, and the text states the count or reason.
 - **Check:** The page is fully operable without a pointer; every icon-only control has an accessible name; decorative icons are hidden from assistive technology; Escape closes each dialog and disclosure.
 - **Typical failure:** `div` with a click handler; `outline: none` without replacement; a modal that loses focus.
 
@@ -143,6 +149,8 @@ For transient visual result feedback, keep the feedback at or near its trigger a
 
 ### 14. Layout and responsiveness
 - **Rule:** Mobile-first breakpoints; no horizontal page scroll (data tables excepted) and no fixed-width containers. Zoom is never disabled. Interactive targets are at least 24 px (WCAG 2.2) and larger for touch; spacing separates neighbors. Reserve space for images and async content to avoid layout shift. Responsive changes may reflow, wrap, reorder where task meaning is preserved, or enable scrolling, but must not hide or remove any content, function, navigation, or guidance available at another viewport size.
+  - Reserve space for a transient message only where its appearance would displace controls the user is about to operate; do not reserve a message line under every row or field, which leaves permanent gaps. Elsewhere let the message take its space when it appears.
+  - An action rendered as a link in the place of a button (for example the last step) gets the same box behavior as the button (block or flex layout, full width, same spacing); an inline element ignores width and vertical margin.
 - **Check:** All content, functions, navigation, and guidance remain present and reachable at narrow widths and at 200 % zoom; responsive differences affect arrangement, wrapping, or scrolling only.
 
 ### 15. Motion
@@ -152,10 +160,12 @@ For transient visual result feedback, keep the feedback at or near its trigger a
 
 ### 16. Data and charts
 - **Rule:** Charts have labels, a legend, and accessible color encoding with shape or text redundancy. Color carries meaning (status, category), not decoration. Remove non-data ink. Tables use real table semantics and align numbers. Provide a text or table alternative for non-trivial charts.
+  - Values with units or quantities in a list of rows get their own column, aligned (numbers right-aligned), instead of being appended to the name; a flag column (warning, status symbol) keeps its position so symbols line up.
 - **Check:** The chart is understandable in grayscale.
 
 ### 17. Honest reporting
 - **Rule:** State what was not verified. A build or typecheck does not prove accessibility or WCAG conformance. Not automatically verifiable, and therefore listed as such or handed to a human: screen reader output, real on-screen keyboards (including the decimal keyboard), text wrapping under zoom on real devices, real network loss, perceived contrast, other browsers and engines. Emulation is not a real device. If a search or source returned no match, say so and label general knowledge as a fallback. Verify unstable facts (brands, product versions, specifications) from an authoritative source instead of asserting them from memory. Never fabricate data, logos, or testimonials; use marked placeholders.
+  - Layout claims (aligned, on one line, close to its field, not overlapping) are verified by measuring the rendered geometry in a real browser, not by element order or presence in a component test: a hidden element can still be in the DOM and visible, and an inline link ignores width and margin. Whether a view looks good is a human judgment; report what was measured and ask for the visual review.
 - **Check:** The report separates verified, unverified, and assumed.
 
 ### 18. Sign-in and session
