@@ -43,6 +43,7 @@ Rules for the person coordinating developers and reviewers. They complement `age
 - **Small stories:** one developer assignment, no independent review, budget.
 - **Independent review** only for the first story of a pattern or for new contact with rights, security, sessions, migrations or concurrency.
 - One review round. Fix only critical/high findings and "protection without test" in one assignment; medium and low go to the backlog. Developers may reject a finding with a reason.
+- A medium/low finding deferred to the backlog is handled only when fixed, explicitly accepted, or captured as follow-up work with the condition that brings it back. Apply the same rule to out-of-scope observations a reviewer records. At stage close, review those open items once and record each disposition in the project's existing stage log or backlog; add no separate tracker or review round, and do not reopen settled items without new evidence.
 - Cut ceremony (duplicated records, repeated wording), never the checks that found real defects. Name for each cut the evidence it carried no defect-finding value.
 
 ## 7. Acceptance
@@ -56,4 +57,5 @@ Rules for the person coordinating developers and reviewers. They complement `age
 - [ ] Full run once per wave; partial runs per story.
 - [ ] Tasks sized, findings bundled, "decide and implement".
 - [ ] Reviews only where risk demands them; one round.
+- [ ] Deferred findings and out-of-scope observations revisited once at stage close; disposition recorded.
 - [ ] Hand-over notes written to the stage log.
