@@ -37,7 +37,7 @@ Rules for the person coordinating developers and reviewers. They complement `age
 - Frontend work starts only after the backend contract is covered by a test that does not need infrastructure (see `test-level-by-integration-risk`).
 - Small UI stories get frontend and smoke section in one task; whoever writes a smoke section also runs it.
 - A task changes at most one smoke section or one comparable unit.
-- Maven-like build tools that write into the same directory must not run in parallel in that directory.
+- Build tools that write into the same output directory must not run in parallel in that directory.
 - Put rules that matter for later tasks into the project's `AGENTS.md`, not only into one task text; otherwise the next task does not know them.
 
 ## 6. Proportionate quality gates

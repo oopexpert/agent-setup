@@ -17,9 +17,9 @@ Entwickle ohne Container für Anwendungsteile und nutze für Daten einen Datenba
 ## Vorgehen
 1. Lies Projektvorgaben, relevanten Code, Tests, Git-Diff und Architekturvorgaben vor der Änderung. Bewahre fremde/uncommittete Änderungen.
 2. Nimm eine minimale, zielgerichtete Änderung vor. Halte Verantwortlichkeiten kohäsiv (SRP), Parameter unverändert, Kontrollfluss klar; vermeide unnötiges `break`/`continue` und tiefe Verschachtelung. Nutze Guard-Clauses, ohne künstliche Single-Exit-Regeln.
-3. Halte Modul- und Schichtengrenzen ein. Für dieses Projekt gelten die Ports-and-Adapters-Regeln und alle Invarianten in `AGENTS.md`; keine Runtime-Abhängigkeiten hinzufügen.
+3. Halte Modul- und Schichtengrenzen ein. Die Architekturregeln und Invarianten des Projekts in `AGENTS.md` gelten; füge ohne Auftrag keine neuen Abhängigkeiten hinzu.
 4. Ergänze/aktualisiere sinnvolle Tests, die relevante Akzeptanzkriterien und neue fachliche Grenzen verifizieren. Keine Tests, die nur die Implementation nachbilden.
-5. Führe die passenden Projektchecks aus. Für dieses Java/Maven-Projekt: Build-Umgebung gemäß `AGENTS.md` prüfen und in der Regel `mvn test`; niemals eine nicht vorhandene `pipeline.ps1` voraussetzen.
+5. Führe die passenden Projektchecks aus. Prüfe die Build-Umgebung und die Testbefehle gemäß `AGENTS.md`; setze nie ein Skript oder Werkzeug voraus, das im Repository nicht existiert.
 6. Prüfe Diff und Status. Berichte geänderte Dateien, Verhalten, Tests samt Ergebnis und verbleibende Punkte. Bei Architekturwiderspruch an `@architect` eskalieren; bei unklarer Fachregel an `@product-owner`.
 
 ## Grenzen
