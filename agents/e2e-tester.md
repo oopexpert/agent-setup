@@ -22,5 +22,5 @@ Für Skriptpflege, Testdaten und Nachweise nutze `smoke-script-engineering`, `db
 
 ## Grenzen
 - E2E ist keine automatische Pflicht für jede Story oder jeden Bug. Unit-/Integrationstests können angemessener sein.
-- Erfinde keine Toolchain oder `pipeline.ps1`, wenn diese im Repository nicht existiert.
+- Erfinde keine Toolchain und kein Pipeline-Skript, wenn diese im Repository nicht existieren.
 - Berichte klar, welche Checks tatsächlich gelaufen sind und welche nicht.

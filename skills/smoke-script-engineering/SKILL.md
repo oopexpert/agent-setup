@@ -17,6 +17,9 @@ Craft rules for the checked-in browser smoke script described in `browser-smoke-
 - Keep a separate channel for hints that the script races (a `NOTE` line) so they do not look like application defects.
 - Fail fast: a pre-test (first login) runs before the long phases.
 - No `\/` or other needless escapes in template literals; they have broken selectors silently.
+- **Take expected texts, counters and addresses from the running interface,** not from the plan or an older step. A counter carries its noun in the real grammatical form ("1 client", not the plural), which only a run shows.
+- **Run a section after writing it,** before reporting it or starting the next one. In one project a part written as a whole without a run had to be rewritten five times.
+- **A registration without use is a finding:** a section prefix without any step (about eighty were added to make a failing check pass) is as wrong as a step without prefix. The consistency check reports both directions.
 
 ## Transient and sporadic behavior
 - **Force transient states** instead of waiting for them: delay the request by two seconds so "loading" and "disabled" are observable every time.
@@ -52,6 +55,7 @@ Measure time per phase and per section, and note "defects found in the browser" 
 
 ## Checklist
 - [ ] Waits target the concrete element or state.
+- [ ] Expected values taken from the running interface; each section run right after writing; no unused registrations.
 - [ ] Sections are named steps with their own data (random suffix).
 - [ ] Transient states forced; sporadic failures quantified before diagnosis.
 - [ ] Complete run after any change of phases or order.

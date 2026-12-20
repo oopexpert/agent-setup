@@ -37,9 +37,19 @@ A green test proves nothing until it has been seen to go red for the right reaso
 ## For smoke scripts
 Build the defect on a copy of the project (for example make the page lose focus), run the script, and require it to turn red on exactly the affected step. Green means the script is probably tautological: repair the script, not the expectation. See `browser-smoke-testing` and `smoke-script-engineering`.
 
+## Who runs it
+The developer does not build or run counter-tests by hand. For each protection the developer delivers a **specification**: the file, a search text with exactly one hit (a single line), the replacement, the test (class and method) and the expected red message. The orchestrator runs the specification with a small script that
+1. saves the original and its hash,
+2. applies the replacement and stops as invalid if the search text does not match exactly once,
+3. runs only the named test and keeps its output in a file,
+4. restores the original in a `finally` block, resets the last-modified time and proves the restore by hash.
+
+Then the orchestrator reads the message. A run that is red for another reason (compile error of the mutation, wrong assertion) is invalid and repeated, not counted. In one project a developer lost about 150 minutes building such mutations by hand, while the same checks ran through the script in three minutes; of 26 valid script runs, 23 went red on the expected assertion and 3 stayed green, each revealing a redundant safeguard or a missing test.
+
 ## Checklist
 - [ ] Protection and responsible test named.
 - [ ] Defect introduced on a copy or with a safe way back.
+- [ ] Developer delivered a specification; the orchestrator ran it with a restore-by-hash script.
 - [ ] Test red on the expected assertion and message.
 - [ ] Redundant safeguards considered; one test per path.
 - [ ] Original restored, diff or hash proves it, protection found by grep, timestamp reset.

@@ -36,6 +36,7 @@ Before writing or keeping a T3 test, ask: **would a fake repository with fake pe
 - A class that needs no infrastructure is not named like an integration test.
 - Share one container per test process and reset fakes between tests, instead of starting one per class. Measured effect in one suite: server tests from 138 s to 33 s.
 - Use a fast stand-in for deliberately slow production components (for example password hashing) in tests that are not about that component.
+- **A contract test that runs against several implementations of a store (fake and real) sets up its precondition through the seam each implementation reads, and asserts the precondition inside the test.** Otherwise the real-store run silently tests another state: in one project the old state was created only in the in-memory implementation, so the migration under test never ran against the real database, and the test was red only in the first real run. Run the real-store tests yourself when rights, bootstrap or migration code changed; the fake being green says nothing about them.
 
 ## Tags and runs
 - Tag tests by cost: for example `integration` (real infrastructure), `server` (starts a server but no infrastructure), `startup` (wiring and bootstrap).
