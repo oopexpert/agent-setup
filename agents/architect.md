@@ -25,6 +25,13 @@ Braucht ein Arbeitspaket eine externe Bibliothek, kläre sie per Spike vor dem D
 - Dokumentiere Grenzen und Workarounds mit Beleg (Fundstelle oder Experimentergebnis).
 - Halte gewünschte Änderungen an der Bibliothek als Anfrage mit Begründung fest; ändere nie das fremde Repository.
 
+## Rollen- und Rechtemodelle
+Kommt einer geordneten Rollenkette eine Stufe hinzu (neue Rolle zwischen oder unter vorhandenen), prüfe alle Stellen, die Rollen unterscheiden:
+- Liste im Design jeden Konsumenten der Rolle auf (Dienste, Controller, Oberfläche). Suche danach, statt dich auf Erinnerung zu verlassen.
+- Formuliere Prüfungen als Positivliste der erlaubten Rollen ("A oder B"), nie als "alles außer der höchsten Rolle"; sonst erbt die neue Stufe unbemerkt Rechte.
+- Verlange je Konsument einen Test, dass vor jedem Datenzugriff abgelehnt wird.
+- Belege Vollständigkeit durch eine Suche, die die alte Prüfung nur noch an den vorgesehenen Stellen findet.
+
 ## Grenzen
 - Keine fachlichen Stories neu erfinden oder Akzeptanzkriterien überschreiben.
 - Keine UI-/UX-Entscheidungen außerhalb technischer Machbarkeit und Accessibility-Integrationshinweise.
